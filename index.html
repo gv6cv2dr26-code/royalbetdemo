@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL BET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{text-align:center;padding:24px;background:#080808;border-bottom:2px solid #d8b44d}
+header h1{color:#e8bd52;margin:0;font-size:32px}
+nav{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;background:#222;padding:14px}
+a{color:#e8bd52;text-decoration:none;font-weight:bold}
+h2{color:#e8bd52;padding:0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.stat,.card,.match{background:#222;border:1px solid #705c2b;border-radius:12px;padding:15px;text-align:center}
+.stat strong{display:block;color:gold;font-size:25px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+.card{padding:18px 8px}
+.card .emoji{font-size:30px}
+.card button,.match button{background:#d8b44d;border:0;border-radius:7px;padding:10px;font-weight:bold;margin:4px;color:#111}
+.match{margin:12px;text-align:center}
+.teams{display:flex;justify-content:space-around;align-items:center}
+.markets{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:12px}
+.markets button{min-width:65px}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>👑 ROYAL BET</h1>
+<p>CASINO • LIVE • SPORTS</p>
+</header>
+
+<nav>
+<a href="#casino">CASINO</a>
+<a href="#live">LIVE</a>
+<a href="#sport">SPORT</a>
+<a href="#admin">ADMIN</a>
+</nav>
+
+<div class="stats">
+<div class="stat">🎰 CASINO<strong>3000</strong></div>
+<div class="stat">🎥 LIVE CASINO<strong>300</strong></div>
+</div>
+
+<h2 id="casino">🎰 CASINO GAMES</h2>
+<div class="grid" id="casinoGames"></div>
+
+<h2 id="live">🎥 LIVE CASINO</h2>
+<div class="grid" id="liveGames"></div>
+
+<h2 id="sport">⚽ FOOTBALL</h2>
+<div id="matches"></div>
+
+<h2>🏀 OTHER SPORTS</h2>
+<div class="grid">
+<div class="card">🏀 Basketball</div>
+<div class="card">🎾 Tennis</div>
+<div class="card">🏐 Volleyball</div>
+<div class="card">🏆 Competitions</div>
+</div>
+
+<h2>👑 ADMIN PANEL DEMO</h2>
+<div class="card" id="admin">
+<p>لوحة إدارة تجريبية</p>
+<input id="newGame" placeholder="اسم اللعبة">
+<button onclick="addGame()">إضافة لعبة</button>
+<p id="adminMessage"></p>
+</div>
+
+<footer>
+ROYAL BET © 2026<br>
+DEMO VERSION • VIRTUAL POINTS ONLY
+</footer>
+
+<script>
+const casinoNames=[
+"The Dog House","Big Bass Bonanza","Sweet Bonanza",
+"Gates of Olympus","Mahjong Ways","Fortune Tiger",
+"Sugar Rush","Fruit Party","Book of Dead","Buffalo King",
+"Wolf Gold","Dragon Kingdom","Wild West Gold",
+"Starlight Princess","Gems Bonanza","Lucky Neko",
+"Power of Thor","Rise of Olympus","Fruit Rainbow",
+"Royal Slots"
+];
+
+const liveNames=[
+"Crazy Time","Monopoly Live","Lightning Roulette",
+"Live Blackjack","Baccarat","Dream Catcher",
+"Mega Wheel","Crazy Pachinko","Speed Roulette",
+"Live Poker","Dragon Tiger","Mega Ball",
+"Deal or No Deal","Football Studio","Cash or Crash"
+];
+
+function renderGames(id,names,emoji){
+document.getElementById(id).innerHTML=names.map(name=>
+`<div class="card">
+<div class="emoji">${emoji}</div>
+<b>${name}</b><br>
+<button onclick="demo('${name}')">PLAY DEMO</button>
+</div>`).join("");
+}
+
+renderGames("casinoGames",casinoNames,"🎰");
+renderGames("liveGames",liveNames,"🎥");
+
+const markets=[
+"1X2","GG","NG","Over 1.5","Over 2.5",
+"Over 3.5","Under 2.5","Corners","Cards",
+"Half Time","Full Time","Double Chance",
+"Correct Score","Odd / Even","First Goal",
+"Asian Handicap","Total Goals","Team Goals"
+];
+
+const matches=[
+["Team A","Team B"],
+["Team C","Team D"],
+["Team E","Team F"],
+["Team G","Team H"]
+];
+
+document.getElementById("matches").innerHTML=
+matches.map((m,i)=>`
+<div class="match">
+<div class="teams"><b>${m[0]}</b><span>VS</span><b>${m[1]}</b></div>
+<p>DEMO MATCH ${i+1}</p>
+<div class="markets">
+${markets.map(x=>`<button onclick="market('${x}')">${x}</button>`).join("")}
+</div>
+</div>`).join("");
+
+function demo(name){
+alert(name+" - Demo version");
+}
+function market(name){
+alert(name+" - Market demonstration only");
+}
+function addGame(){
+let name=document.getElementById("newGame").value.trim();
+if(!name)return;
+casinoNames.push(name);
+renderGames("casinoGames",casinoNames,"🎰");
+document.getElementById("newGame").value="";
+document.getElementById("adminMessage").textContent="تمت الإضافة في هذه الجلسة التجريبية";
+}
+</script>
+</body>
+</html>
